@@ -1,7 +1,7 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10172c"><title>NEFES · Ses bahçesi</title><link rel="manifest" href="app.webmanifest">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080f20;color:#f5f5ff;font:16px/1.55 'Segoe UI',sans-serif}button,input,select{font:inherit;accent-color:#8de4d6}button,select,.glass,label.file{color:inherit;background:#182442cc;border:1px solid #ffffff1c;border-radius:18px;padding:11px 17px;backdrop-filter:blur(20px)}button,label.file{cursor:pointer;transition:.25s}button:hover,label.file:hover{background:#374467}button.on,.primary{background:#a2efdf;color:#10283a}aside{position:fixed;width:218px;height:100%;padding:38px 21px;background:#0b1227;border-right:1px solid #ffffff10}header{display:flex;gap:12px;align-items:center;letter-spacing:5px;font-size:21px;margin-bottom:42px}nav{display:grid;gap:7px}nav button{text-align:left;border:0;background:none;color:#b5bdd9}nav b{display:inline-block;width:33px;font-size:21px}main{margin-left:218px;padding:38px 5% 160px;background:radial-gradient(ellipse at top right,#302957,transparent 62%);min-height:100vh}article{max-width:1100px;margin:auto;animation:appear .5s}section{position:relative;overflow:hidden;border-radius:28px;isolation:isolate;background:#192d46;padding:36px;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:start}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}section:after,.tile:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#070e25cf,transparent 92%);z-index:-1}h1,h2,h3,p{margin:0 0 15px}h1{font:normal clamp(34px,4vw,58px)/1.1 Georgia;max-width:550px}h2{margin-top:30px;font-weight:500}small,p{color:#c5cee4}em{font:600 11px/2 sans-serif;letter-spacing:2.5px;color:#97ebdd;display:block;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:15px}.tile{position:relative;overflow:hidden;isolation:isolate;min-height:156px;text-align:left;display:flex;flex-direction:column;align-items:start;justify-content:end;padding:21px;font-size:19px}.tile:after{background:linear-gradient(transparent,#080f24ed)}.tile small{font-size:13px}.tile.on{color:white;outline:2px solid #9cead9}.row,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row{margin:12px 0}.grow{flex:1;min-width:100px}footer{position:fixed;bottom:16px;left:240px;right:22px;box-shadow:0 10px 35px #060b1e;z-index:3}footer .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}input:not([type=range]){border:1px solid #ffffff30;border-radius:14px;padding:10px;background:#0a1024;color:white;max-width:100%}input[type=range]{min-width:70px;width:115px}#orb{width:150px;height:150px;margin:54px auto;border-radius:100%;background:radial-gradient(circle at 33% 23%,#c7fff9,#68b3bf88,#8174f055);box-shadow:0 0 55px #77fff777,inset 0 0 26px #beedff;transform:scale(.75)}.center{text-align:center}#msg{position:fixed;top:16px;right:16px;z-index:9;background:#aaf2e2;color:#102437;border-radius:14px;padding:10px}#msg:empty{display:none}@keyframes appear{from{opacity:.25;transform:translateY(6px)}}@media(max-width:820px){aside{position:sticky;top:0;width:100%;height:auto;padding:10px;z-index:4}header{margin:0 0 8px;font-size:16px}header svg{height:30px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:7px 11px;font-size:14px}nav b{width:26px}main{margin:0;padding:16px 14px 185px}section{padding:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:13px;font-size:16px}footer{left:8px;right:8px;bottom:8px;gap:7px}footer button,footer select{padding:8px}footer .grow{flex-basis:100%}footer input[type=range]{flex:1;width:70px}.glass{padding:12px}}@media(prefers-reduced-motion:reduce){article{animation:none}}
-</style>
+dialog{background:#030509;color:#a2c1be;border:none;text-align:center;width:100vw;height:100dvh;max-width:none;max-height:none}dialog::backdrop{background:black}dialog[open]{display:grid;place-content:center;gap:22px}textarea{width:100%;background:#0b1227;color:white;border:1px solid #40506d;border-radius:15px;padding:14px;font:inherit}button[hidden]{display:none}.tools{margin:18px 0}progress{accent-color:#94efdd}.grid>div>.tile{width:100%}article select{max-width:100%}article .row input[type=number]{width:100px}article .row{overflow-wrap:anywhere}aside{overflow:auto} .glass+.glass{margin-top:12px}</style>
 <aside><header><svg width="48" height="48" viewBox="0 0 64 64" fill="none" stroke="#a2efdf" stroke-width="2"><path d="M48 10A24 24 0 1 0 56 44Q16 49 48 10Z" fill="#a2efdf22"/><path d="M31 53Q10 54 6 32Q26 32 31 53Q36 32 57 32Q51 54 31 53M31 52Q17 37 31 20Q45 37 31 52"/></svg>NEFES</header><nav></nav></aside>
 <main><article></article></main><footer class="glass"><button id="play" class="primary">▶ Başlat</button><div class="grow" id="now"></div><input aria-label="Ana ses" type="range" id="volume" value="25"><select aria-label="Uyku zamanlayıcısı" id="timer"><option value="0">Zamanlayıcı</option></select><button id="mix">☷ Karıştır</button></footer><div id="msg" role="status"></div>
 <script>
@@ -9,6 +9,14 @@ const $=s=>document.querySelector(s), page=$('article'), names=['Keşfet','Doğa
 const sounds=['Camda yağmur','Kıyı dalgaları','Şömine','Dağ rüzgârı','Orman deresi','Gece böcekleri','Beyaz gürültü','Pembe gürültü','Kahverengi gürültü','İnce yağmur','Uzak gök gürültüsü','Kuş sesleri']
 const presets=[['Yağmurun ardında',{0:65,2:40,3:15}],['Ay ışığında kıyı',{1:65,5:20}],['Çamların arasında',{4:60,11:36,3:22}],['Sessiz yörünge',{8:46,h432:12}],['Yaz gecesi',{5:45,3:20,4:25}],['Fırtına geçerken',{9:62,10:45}]]
 const hz=[174,285,396,417,432,528,639,741,852,963],themes=['Gevşeme','Yenilenme','Bırakma','Değişim','Denge','Sevgi','Bağ kurma','Berraklık','Sezgi','Farkındalık']
+sounds.push('Vantilatör','Gece treni','Uçak kabini','Kalp ritmi','Rüzgâr çanı','Derin uğultu','Cam çanlar','Uzay korosu','Deniz feneri','Orman yağmuru','Yavaş piyano','Su damlaları')
+presets.push(
+ ['Trende bir gece',{13:60,0:34,8:15}],['Bulutların üzerinde',{14:60,19:32}],
+ ['Gün doğumu',{11:38,16:40,4:25}],['Okyanus feneri',{1:60,20:35,3:25}],
+ ['Sessiz çalışma',{7:48,12:35}],['Cam bahçe',{18:42,21:55}],
+ ['Gökyüzü piyanosu',{22:58,19:35}],['Mağara gölü',{23:55,17:38,4:16}],
+ ['Sıcak bir akşam',{2:55,22:46,0:20}],['Kozmik ritim',{15:36,19:45,h174:10}],
+ ['Uzak kıyılar',{1:55,16:31}],['Fırtınalı orman',{21:55,10:33,3:30}])
 let current=0, layers={...presets[0][1]},ctx,master,playing=false,deadline=0,last=0,breath=0,toastId,recordings={},nodes={},db
 const read=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def)),save=(key,v)=>localStorage.setItem(key,JSON.stringify(v)),favorites=read('fav',[]),stats=read('stats',{})
 function notify(s){$('#msg').textContent=s;clearTimeout(toastId);toastId=setTimeout(()=>$('#msg').textContent='',3400)}
@@ -25,6 +33,19 @@ function synth(k){
  if(chance && Math.random()<chance){drop=Math.random();f=([750,0,90,0,330,0,0,0,0,1700][id]+Math.random()*900)*6.283/rate}
  phase+=f;drop*=id===2?.994:.998
  let v;switch(id){
+case 12:v=(mid*.32+low*.35+.046*s(2*Math.PI*99*t))*(.84+.16*s(13*u));break
+case 13:v=brown*1.6+low*.36+r*.28*Math.exp(-18*((t*2)%1))*(1+.45*s(18*u));break
+case 14:v=low*.52+brown*1.65+.038*s(2*Math.PI*84*t+3*s(u));break
+case 15:{let b=t%.9;v=.36*s(2*Math.PI*58*t)*(Math.exp(-22*b)+.65*Math.exp(-24*Math.abs(b-.21)));break}
+case 16:case 18:case 22:case 23:{
+ let step=id===22?1.5:id===23?.75:2.25,ix=Math.floor(t/step),age=t%step
+ let freq=[220,330,440,392,294,247,330,196,262,294,392,330][ix%12]*(id===16?3:id===18?2:id===23?4:1)
+ let a=2*Math.PI*freq*age*(id===23?1+.08*age:1)
+ v=(.23*s(a)+.07*s(a*(id===22?2:2.71))+.04*s(a*3))*Math.exp(-(id===23?16:2.7)*age)*Math.min(1,age*140,(step-age)*25)*(ix%2===c?1:.65);break}
+case 17:v=.14*s(2*Math.PI*65*t)+.095*s(2*Math.PI*98*t+s(2*u))+slow*2;break
+case 19:v=(.12*s(1980*u+s(3*u+c))+.09*s(2376*u)+.08*s(2970*u+s(2*u)))*(.64+.35*s(2*u));break
+case 20:v=.21*(s(2880*u)+.35*s(4320*u))*Math.pow(Math.max(0,s(2*u)),5);break
+case 21:v=(.19*mid+.65*low+1.15*brown)*(.8+.2*s(4*u));break
 case 0:v=(r-mid)*.16+low*.5+drop*s(phase)*.38;break;
 case 1:v=(.5+.4*s(3*u+s(u)))*(mid*.38+low+brown*2);break;
 case 2:v=brown+low*.23+drop*r*.82;break;
@@ -49,11 +70,11 @@ async function add(k){
  else{if(!cache.has(k)){let b=k.startsWith('r')?await ctx.decodeAudioData(await recordings[k].arrayBuffer()):synth(k);if(cache.size>=6)cache.delete(cache.keys().next().value);cache.set(k,b)}
  if(nodes[k]!==entry)return
  src.buffer=cache.get(k);src.loop=true}
- gain.gain.value=0;src.connect(gain).connect(master);src.start();adjust()
+ gain.gain.value=0;entry.pan=ctx.createStereoPanner();src.connect(gain).connect(entry.pan).connect(master);src.start();adjust()
  }catch{if(nodes[k]===entry){delete nodes[k];delete layers[k];notify('Kayıt açılamadı. MP3 veya WAV deneyin.');if(!Object.keys(layers).length)pause();render()}}
 }
 function adjust(){
- for(let [k,n] of Object.entries(nodes))n.gain.gain.setTargetAtTime((layers[k]||0)/100*(k.startsWith('h')?.18:1)/Math.sqrt(Object.keys(layers).length||1),ctx.currentTime,.04)
+ for(let [k,n] of Object.entries(nodes)){if(n.pan)n.pan.pan.setTargetAtTime(balance[k]||0,ctx.currentTime,.03);n.gain.gain.setTargetAtTime((muted.has(k)?0:layers[k]||0)/100*(k.startsWith('h')?.18:1)/Math.sqrt(Object.keys(layers).length||1),ctx.currentTime,.04)}
 }
 function sync(){
  for(let [k,n] of Object.entries(nodes))if(!playing||!(k in layers)){n.gain.gain.setTargetAtTime(0,ctx.currentTime,.015);try{n.src.stop(ctx.currentTime+.09)}catch{}delete nodes[k]}
@@ -66,11 +87,11 @@ function start(){
  ctx.resume();if(!playing){playing=true;last=Date.now()}sync();tick()
 }
 function pause(){playing=false;sync();if(ctx)setTimeout(()=>{if(!playing)ctx.suspend()},150)}
-function choose(i){layers={...presets[i][1]};start();render()}
-function toggle(k){if(k in layers)delete layers[k];else layers[k]=k.startsWith('h')?18:45
+function choose(i){balance={};muted.clear();layers={...presets[i][1]};start();render()}
+function toggle(k){if(k in layers){delete layers[k];delete balance[k];muted.delete(k)}else layers[k]=k.startsWith('h')?18:45
  if(Object.keys(layers).length)start();else pause();render()}
 function bar(){
- $('#play').textContent=playing?'Ⅱ Duraklat':'▶ Başlat'
+ if($('#nightTime'))$('#nightTime').textContent=deadline?Math.max(0,Math.ceil((deadline-Date.now())/60000))+' dk kaldı':'Süresiz';$('#play').textContent=playing?'Ⅱ Duraklat':'▶ Başlat'
  $('#now').textContent=(deadline?'☾ '+Math.ceil((deadline-Date.now())/60000)+' dk · ':'')+(Object.keys(layers).map(title).join(' + ')||'Bir ses seç')
 }
 function dateKey(){return new Date().toLocaleDateString('sv-SE')}
@@ -79,8 +100,8 @@ function tick(){
  if(playing){let d=dateKey();stats[d]=(stats[d]||0)+Math.max(0,(Math.min(t,deadline||t)-last)/1000);last=t;save('stats',stats)}
  if(deadline&&t>=deadline){deadline=0;$('#timer').value=0;pause();notify('Uyku süresi tamamlandı')}
  if(master){let v=master.gain,now=ctx.currentTime,remain=(deadline-t)/1000,level=+$('#volume').value/100
- v.cancelScheduledValues(now);v.setValueAtTime(v.value,now);v.linearRampToValueAtTime(level*(deadline?Math.min(1,remain/15):1),now+.06)
- if(deadline){if(remain>15)v.setValueAtTime(level,now+remain-15);v.linearRampToValueAtTime(0,now+Math.max(.07,remain))}}
+ v.cancelScheduledValues(now);v.setValueAtTime(v.value,now);v.linearRampToValueAtTime(level*(deadline?Math.min(1,remain/fade):1),now+.06)
+ if(deadline){if(remain>fade)v.setValueAtTime(level,now+remain-fade);v.linearRampToValueAtTime(0,now+Math.max(.07,remain))}}
  bar();if(current===7)journey()
 }
 $('#play').onclick=()=>playing?pause():start();$('#volume').oninput=tick;$('#mix').onclick=()=>go(3)
@@ -111,7 +132,7 @@ const art=i=>'<canvas aria-hidden="true" data-scene="'+i+'"></canvas>'
 function tile(i){let [n,m]=presets[i];return '<button class="tile" onclick="choose('+i+')">'+art(i)+'<small>▶ '+Object.keys(m).length+' katman</small>'+n+'</button>'}
 function sound(k,i,info='Üretilmiş ses'){return '<button class="tile '+(k in layers?'on':'')+'" onclick="toggle(\''+k+'\')">'+art(i)+'<small>'+(k in layers?'✓ Seçili':'＋ Ekle')+' · '+info+'</small>'+esc(title(k))+'</button>'}
 function hero(i,tag,name,copy,action,label){return '<section>'+art(i)+'<em>'+tag+'</em><h1>'+name+'</h1><p>'+copy+'</p><button class="primary" onclick="'+action+'">'+label+'</button></section>'}
-function go(i){current=i;breath=0;render();scrollTo(0,0);$('nav').children[i].scrollIntoView({inline:'nearest',block:'nearest'})}
+function go(i){searchText="";current=i;breath=0;render();scrollTo(0,0);$('nav').children[i].scrollIntoView({inline:'nearest',block:'nearest'})}
 function render(){
  $('nav').innerHTML=names.map((n,i)=>'<button class="'+(current===i?'on':'')+'" onclick="go('+i+')"><b>'+icons[i]+'</b>'+n+'</button>').join('')
  let day=Math.floor(Date.now()/86400000)%6,html='<em>NEFES　 /　 0'+(current+1)+'</em><h1>'+names[current]+'</h1>',grid='<div class="grid">'
@@ -120,24 +141,29 @@ function render(){
  case 1:html+='<p>Birden fazla sesi seçip Karıştır bölümünde dengeleyebilirsin.</p><div class="row"><label class="file">＋ Kendi kaydını ekle<input hidden type="file" accept="audio/*" multiple onchange="importFiles(this.files)"></label><small>Yalnızca bu cihazda saklanır.</small></div>'+grid+Object.keys(recordings).map((k,i)=>'<div>'+sound(k,i,'Kendi kaydın')+'<button onclick="removeFile(\''+k+'\')">Sil</button></div>').join('')+'</div><h2>Sentezlenmiş ortamlar</h2><p>Bu sesler cihazda üretilir. Gerçek saha kayıtlarını yukarıdan ekleyebilirsin.</p>'+grid+sounds.map((_,i)=>sound(String(i),i)).join('')+'</div>';break
  case 2:html+=hero(3,'SAF SİNÜS DALGASI','Kendi tonunu bul','Hz, sesin saniyedeki titreşim sayısıdır. Değer arttıkça ses incelir.','customTone()','Tonu ekle / çıkar').replace('<button','<div class="row"><input id="hz" aria-label="Frekans" type="number" min="20" max="20000" value="432"> Hz</div><button')+'<h2>Dinleme niyetleri</h2><p>Her karttaki sözcük bir meditasyon temasıdır. Frekansın kanıtlanmış bir sağlık etkisini ifade etmez. Düşük sesle başla.</p>'+grid+hz.map((h,i)=>sound('h'+h,3,themes[i])).join('')+'</div>';break
  case 3:html+='<p>Her katmanın sesini ayrı ayarla.</p>'+Object.entries(layers).map(([k,v])=>'<div class="glass row"><span class="grow">'+esc(title(k))+'</span><input aria-label="'+esc(title(k)).replaceAll('"','&quot;')+'" type="range" value="'+v+'" oninput="layers[\''+k+'\']=+this.value;this.nextElementSibling.textContent=this.value+\'%\';adjust()"><small>'+v+'%</small><button aria-label="Çıkar" onclick="toggle(\''+k+'\')">×</button></div>').join('')+'<div class="row"><button onclick="go(1)">＋ Doğa</button><button onclick="go(2)">＋ Frekans</button></div><div class="row"><input id="label" maxlength="50" placeholder="Karışımın adı"><button class="primary" onclick="favorite()">♡ Kaydet</button></div>';break
- case 4:html+='<div class="glass center"><p>Küre büyürken nefes al, küçülürken ver. Kendini zorlamadan kendi ritmini seç.</p><select id="pace"><option value="4">4 sn al · 4 sn ver</option><option value="3">3 sn al · 3 sn ver</option><option value="5">5 sn al · 5 sn ver</option></select><div id="orb"></div><h2 id="cue">Hazır olduğunda başla</h2><button class="primary" onclick="breathe(this)">Başlat</button></div>';break
+ case 4:html+='<div class="glass center"><p>Küre büyürken nefes al, küçülürken ver. Kendini zorlamadan kendi ritmini seç.</p><select id="pace"><option value="4">4 sn al</option><option value="3">3 sn al</option><option value="5">5 sn al</option></select> <select id="exhale"><option value="0">Aynı sürede ver</option><option value="4">4 sn ver</option><option value="5">5 sn ver</option><option value="6">6 sn ver</option><option value="8">8 sn ver</option></select> <select id="cycles"><option value="0">Serbest</option><option>5</option><option>10</option><option>20</option></select> tur<div id="orb"></div><h2 id="cue">Hazır olduğunda başla</h2><button class="primary" onclick="breathe(this)">Başlat</button></div>';break
  case 5:html=hero(1,'UYKU','Geceye bırak','Süre dolarken sesler yavaşça azalır.','sleepMix()','☾　30 dakika dinle')+'<h2>Gece karışımları</h2>'+grid+[1,3,4,0].map(tile).join('')+'</div><p>Alt çubuktan süreyi değiştirebilirsin.</p>';break
  case 6:html+=favorites.map(([s],i)=>'<div class="row glass"><span class="grow">'+esc(s)+'</span><button onclick="recall('+i+')">▶ Dinle</button><button onclick="favorites.splice('+i+',1);save(\'fav\',favorites);render()">Sil</button></div>').join('')||'<p>İlk karışımını kaydettiğinde burada görünecek.</p><button onclick="go(3)">Karışım oluştur</button>';break
  case 7:html+='<div id="stats"></div>';break
  }
- page.innerHTML=html;page.querySelectorAll('canvas').forEach(el=>landscape(el,+el.dataset.scene));if(current===7)journey();bar()
+ page.innerHTML=html+extras();page.querySelectorAll('canvas').forEach(el=>landscape(el,+el.dataset.scene));if(current===7)journey();bar();restoreSearch()
 }
 function journey(){let total=Object.values(stats).reduce((a,b)=>a+b,0),duration=t=>Math.floor(t/60)+' dk '+Math.floor(t%60)+' sn'
- $('#stats').innerHTML='<h2>Bugün</h2><h1>'+duration(stats[dateKey()]||0)+'</h1><p>Toplam '+duration(total)+' · '+Object.keys(stats).length+' gün</p>'+Object.keys(stats).sort().reverse().slice(0,14).map(d=>'<div class="row glass">'+d+'<progress class="grow" max="'+Math.max(...Object.values(stats))+'" value="'+stats[d]+'"></progress>'+duration(stats[d])+'</div>').join('')}
+ $('#stats').innerHTML=goalCard()+'<h2>Bugün</h2><h1>'+duration(stats[dateKey()]||0)+'</h1><p>Toplam '+duration(total)+' · '+Object.keys(stats).length+' gün</p>'+Object.keys(stats).sort().reverse().slice(0,14).map(d=>'<div class="row glass">'+d+'<progress class="grow" max="'+Math.max(...Object.values(stats))+'" value="'+stats[d]+'"></progress>'+duration(stats[d])+'</div>').join('')}
 function customTone(){let h=$('#hz');if(!h.value||!h.reportValidity())return;let v=+h.value;toggle('h'+v);$('#hz').value=v}
 function sleepMix(){$('#timer').value=30;$('#timer').dispatchEvent(new Event('change'));choose(1)}
-function favorite(){let n=$('#label').value.trim();if(!n||!Object.keys(layers).length)return notify('Bir ad ve en az bir ses gerekli.');favorites.push([n,{...layers}]);save('fav',favorites);go(6)}
-function recall(i){layers={...favorites[i][1]};start();go(3)}
+function favorite(){let n=$('#label').value.trim();if(!n||!Object.keys(layers).length)return notify('Bir ad ve en az bir ses gerekli.');favorites.push([n,{...layers},{...balance},[...muted]]);save('fav',favorites);go(6)}
+function recall(i){balance={...favorites[i][2]};muted=new Set(favorites[i][3]||[]);layers={...favorites[i][1]};start();go(3)}
 function breathe(btn){
  if(breath){breath=0;render();return}
- let n=+$('#pace').value;$('#pace').disabled=true;btn.textContent='Bitir';breath=performance.now()
+ let n=+$('#pace').value,ex=+$('#exhale').value||n,cycles=+$('#cycles').value
+ $('#exhale').disabled=$('#cycles').disabled=true;$('#pace').disabled=true;btn.textContent='Bitir';breath=performance.now()
  function frame(){if(!breath)return;let t=(performance.now()-breath)/1000
- $('#orb').style.transform='scale('+(1-.27*Math.cos(Math.PI*t/n))+')';$('#cue').textContent=(t%(2*n)<n?'Nefes al':'Nefes ver')+' · '+(n-Math.floor(t%n));requestAnimationFrame(frame)}frame()
+ let pos=t%(n+ex),round=Math.floor(t/(n+ex))+1
+ if(cycles&&round>cycles){breath=0;render();notify('Egzersiz tamamlandı · '+cycles+' tur');return}
+ let ratio=pos<n?pos/n:1-(pos-n)/ex
+ $('#orb').style.transform='scale('+(1-.27*Math.cos(Math.PI*ratio))+')'
+ $('#cue').textContent=(pos<n?'Nefes al':'Nefes ver')+' · '+Math.ceil(pos<n?n-pos:n+ex-pos)+' · '+round+'. tur';requestAnimationFrame(frame)}frame()
 }
 function importFiles(files){
  if(!db)return notify('Yerel depolama açılamadı.')
@@ -148,7 +174,7 @@ function importFiles(files){
 function removeFile(k){if(!confirm('Kayıt ve bu kaydı kullanan favoriler silinsin mi?'))return
  let tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(k);tx.oncomplete=()=>{delete layers[k];cache.delete(k);for(let i=favorites.length-1;i>=0;i--)if(k in favorites[i][1])favorites.splice(i,1);save('fav',favorites);if(!Object.keys(layers).length)playing=false;sync();loadFiles()}}
 function loadFiles(){let req=db.transaction('audio').objectStore('audio').openCursor(),out={};req.onsuccess=()=>{let c=req.result;if(c){out[c.key]=c.value;c.continue()}else{recordings=out;if(current===1)render()}}}
-render()
+let balance={},muted=new Set(),goal=read('goal',15),journal=read('journal',[])
 let req=indexedDB.open('nefes',1);req.onupgradeneeded=()=>req.result.createObjectStore('audio');req.onsuccess=()=>{db=req.result;loadFiles()}
 if(location.protocol!='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')
-</script></html>
+</script><script src="studio.js"></script></html>

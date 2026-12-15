@@ -6,3 +6,10 @@ Doğa bölümünden kendi MP3 veya WAV kayıtlarınızı ekleyin. Kısa döngül
 Kayıtlar, favoriler ve istatistikler tarayıcıya ve adrese bağlıdır. Tarayıcı verilerini temizlemek bunları siler. Asıl ses dosyalarınızı saklayın.
 Tüm hazır sesler sentetiktir. Manzaralar kodla çizilir. Dinleme temaları tıbbi öneri değildir.
 Arka planda çalışma ve ekran kilidinde devam etme davranışı tarayıcı ve güç ayarlarına bağlıdır.
+
+İkinci sürüm
+24 sentetik ses ve 18 hazır atmosfer bulunur. Arama kutusuyla sonuçları daraltıp Sürpriz ile aralarından seçim yapabilirsiniz.
+Karıştır bölümünde sağ ve sol dağılımı ayrı ayrı ayarlayın. Favoriler, stereo dengelerini ve susturulan katmanları da saklar.
+Frekanslar sayfasında iki kulak için farklı tonlar seçebilirsiniz. Yeni ton çifti diğer saf tonların yerine geçer.
+Uyku bölümünde özel dakika, ses azaltma süresi ve karanlık ekran bulunur. Karanlık ekran cihazı kilitlemez.
+Yolculuğum sekmesinde hedef belirleyip notlarınızı metin dosyası olarak dışa aktarabilirsiniz. Notlar ve kullanım verileri cihazda şifrelenmeden tutulur.
