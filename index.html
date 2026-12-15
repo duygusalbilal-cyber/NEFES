@@ -7,17 +7,17 @@ dialog{background:#030509;color:#a2c1be;border:none;text-align:center;width:100v
 <aside><header><button id="replay" aria-label="Açılışı tekrar oynat"><img src="192.png" alt=""></button>NEFES</header><nav></nav></aside>
 <main><article></article></main><footer class="glass"><button id="play" class="primary">▶ Başlat</button><div class="grow" id="now"></div><input aria-label="Ana ses" type="range" id="volume" value="25"><select aria-label="Uyku zamanlayıcısı" id="timer"><option value="0">Zamanlayıcı</option></select><button id="mix">☷ Karıştır</button></footer><div id="msg" role="status"></div>
 <script src="field.js"></script><script>
-const $=s=>document.querySelector(s), page=$('article'), names=['Keşfet','Doğa','Frekanslar','Karıştır','Meditasyon','Uyku','Favoriler','Yolculuğum'],icons=['✧','♧','∿','☷','◉','☾','♡','◷']
+const $=s=>document.querySelector(s), page=$('article'), names=['Keşfet','Sesler','Frekanslar','Karıştır','Meditasyon','Uyku','Favoriler','Yolculuğum'],icons=['✧','♧','∿','☷','◉','☾','♡','◷']
 const sounds=['Yağmur','Kıyı dalgaları','Şömine','Dağ rüzgârı','Orman deresi','Gece böcekleri','Beyaz gürültü','Pembe gürültü','Kahverengi gürültü','Yumuşak yağmur','Uzak gök gürültüsü','Kuş sesleri']
-const presets=[['Yağmurun ardında',{0:65,2:40,3:15}],['Ay ışığında kıyı',{1:65,5:20}],['Çamların arasında',{4:60,11:36,3:22}],['Sessiz yörünge',{8:46,h432:12}],['Yaz gecesi',{5:45,3:20,4:25}],['Fırtına geçerken',{9:62,10:45}]]
+const presets=[['Yağmurun ardında',{0:65,2:40,3:15}],['Ay ışığında kıyı',{1:65,5:20}],['Çamların arasında',{4:60,11:36,3:22}],['Sessiz yörünge',{19:24,h432:6}],['Yaz gecesi',{5:45,3:20,4:25}],['Fırtına geçerken',{9:62,10:45}]]
 const hz=[174,285,396,417,432,528,639,741,852,963],themes=['Gevşeme','Yenilenme','Bırakma','Değişim','Denge','Sevgi','Bağ kurma','Berraklık','Sezgi','Farkındalık']
 sounds.push('Vantilatör','Gece treni','Uçak kabini','Kalp ritmi','Rüzgâr çanı','Derin uğultu','Cam çanlar','Uzay korosu','Deniz feneri','Derin yağmur','Yavaş piyano','Su damlaları','Tekne','Kafe')
 presets.push(
- ['Trende bir gece',{13:60,0:34,8:15}],['Bulutların üzerinde',{14:60,19:32}],
- ['Gün doğumu',{11:38,16:40,4:25}],['Okyanus feneri',{1:60,20:35,3:25}],
- ['Sessiz çalışma',{7:48,12:35}],['Cam bahçe',{18:42,21:55}],
- ['Gökyüzü piyanosu',{22:58,19:35}],['Mağara gölü',{23:55,17:38,4:16}],
- ['Sıcak bir akşam',{2:55,22:46,0:20}],['Kozmik ritim',{15:36,19:45,h174:10}],
+ ['Trende bir gece',{13:40,28:18}],['Bulutların üzerinde',{14:40,28:14}],
+ ['Gün doğumu',{11:27,42:25,28:12}],['Okyanus feneri',{1:60,20:35,3:25}],
+ ['Sessiz çalışma',{35:32,33:12,29:10}],['Cam bahçe',{18:42,21:55}],
+ ['Gökyüzü piyanosu',{41:48,28:10}],['Mağara gölü',{43:48,28:12}],
+ ['Sıcak bir akşam',{2:42,22:32,26:14}],['Kozmik ritim',{15:36,19:45,h174:10}],
  ['Uzak kıyılar',{1:55,16:31}],['Fırtınalı orman',{21:55,10:33,3:30}])
 presets.push(['Güvertede',{24:65,1:24}],['Yağmurlu kafe',{25:50,0:42}])
 let current=0, layers={...presets[0][1]},ctx,master,playing=false,deadline=0,last=0,breath=0,toastId,recordings={},nodes={},db
@@ -93,10 +93,10 @@ async function add(k){
  }catch{if(nodes[k]===entry){delete nodes[k];delete layers[k];notify('Kayıt açılamadı. MP3 veya WAV deneyin.');if(!Object.keys(layers).length)pause();render()}}
 }
 function adjust(){
- for(let [k,n] of Object.entries(nodes)){if(n.pan)n.pan.pan.setTargetAtTime(balance[k]||0,ctx.currentTime,.03);n.gain.gain.setTargetAtTime((muted.has(k)?0:layers[k]||0)/100*(k.startsWith('h')?.18:1)/Math.sqrt(Object.keys(layers).length||1),ctx.currentTime,.04)}
+ for(let [k,n] of Object.entries(nodes)){if(n.pan)n.pan.pan.setTargetAtTime(balance[k]||0,ctx.currentTime,.03);n.gain.gain.setTargetAtTime((muted.has(k)?0:layers[k]||0)/100*(k.startsWith('h')?.18:1)/Math.sqrt(Object.keys(layers).length||1),ctx.currentTime,.09)}
 }
 function sync(){
- for(let [k,n] of Object.entries(nodes))if(!playing||!(k in layers)){n.gain.gain.setTargetAtTime(0,ctx.currentTime,.015);try{n.src.stop(ctx.currentTime+.09)}catch{}delete nodes[k]}
+ for(let [k,n] of Object.entries(nodes))if(!playing||!(k in layers)){n.gain.gain.setTargetAtTime(0,ctx.currentTime,.04);try{n.src.stop(ctx.currentTime+.24)}catch{}delete nodes[k]}
  if(playing)for(let k in layers)if(!nodes[k])add(k)
  adjust();bar()
 }
@@ -107,11 +107,11 @@ function start(){
  master.connect(limiter).connect(ctx.destination);listen(limiter)}
  ctx.resume();if(!playing){playing=true;last=Date.now()}sync();tick()
 }
-function pause(){playing=false;sync();if(ctx)setTimeout(()=>{if(!playing)ctx.suspend()},150)}
-function choose(i){balance={};muted.clear();layers={...presets[i][1]};start();render()}
+function pause(){playing=false;sync();if(ctx)setTimeout(()=>{if(!playing)ctx.suspend()},300)}
+function choose(i){trackMix(i);balance={};muted.clear();layers={...presets[i][1]};start();render()}
 function toggle(k){if(k in layers){delete layers[k];delete balance[k];muted.delete(k)}else layers[k]=k.startsWith('h')?18:45
  if(Object.keys(layers).length)start();else pause();render()}
-function bar(){
+function bar(){updateDaily();
  if($('#nightTime'))$('#nightTime').textContent=deadline?Math.max(0,Math.ceil((deadline-Date.now())/60000))+' dk kaldı':'Süresiz';$('#play').textContent=playing?'Ⅱ Duraklat':'▶ Başlat'
  $('#now').textContent=(deadline?'☾ '+Math.ceil((deadline-Date.now())/60000)+' dk · ':'')+(Object.keys(layers).map(title).join(' + ')||'Bir ses seç')
 }
@@ -152,15 +152,15 @@ function landscape(el,id){
 }
 const art=i=>'<canvas aria-hidden="true" data-scene="'+i+'"></canvas>'
 function tile(i){let [n,m]=presets[i];return '<button class="tile" onclick="choose('+i+')">'+art(i)+'<small>▶ '+Object.keys(m).length+' katman</small>'+n+'</button>'}
-function sound(k,i,info='Üretilmiş ses'){return '<button class="tile '+(k in layers?'on':'')+'" onclick="toggle(\''+k+'\')">'+art(i)+'<small>'+(k in layers?'✓ Seçili':'＋ Ekle')+' · '+info+'</small>'+esc(title(k))+'</button>'}
+function sound(k,i,info='Üretilmiş ses'){return '<button class="tile '+(k in layers?'on':'')+'" onclick="libraryTap(\''+k+'\')">'+art(i)+'<small>'+(k in layers?'✓ Seçili':'＋ Ekle')+' · '+info+'</small>'+esc(title(k))+'</button>'}
 function hero(i,tag,name,copy,action,label){return '<section>'+art(i)+'<em>'+tag+'</em><h1>'+name+'</h1><p>'+copy+'</p><button class="primary" onclick="'+action+'">'+label+'</button></section>'}
-function go(i){searchText="";current=i;breath=0;render();scrollTo(0,0);$('nav').children[i].scrollIntoView({inline:'nearest',block:'nearest'})}
+function go(i){if(i===0)category=-1;searchText="";current=i;breath=0;render();scrollTo(0,0);$('nav').children[i].scrollIntoView({inline:'nearest',block:'nearest'})}
 function render(){
  $('nav').innerHTML=names.map((n,i)=>'<button class="'+(current===i?'on':'')+'" onclick="go('+i+')"><b>'+icons[i]+'</b>'+n+'</button>').join('')
  let day=Math.floor(Date.now()/86400000)%6,html='<em>NEFES　 /　 0'+(current+1)+'</em><h1>'+names[current]+'</h1>',grid='<div class="grid">'
  switch(current){
- case 0:html=hero(day,'GÜNÜN ATMOSFERİ',presets[day][0],'Gözlerini kapat. Dünya biraz bekleyebilir.','choose('+day+')','▶　Dinle')+'<h2>Ses manzaraları</h2>'+grid+presets.map((_,i)=>tile(i)).join('')+'</div><h2>Kısa bir mola</h2><button onclick="go(4)">◉　Nefes egzersizine geç</button>';break
- case 1:html+='<p>Birden fazla sesi seçip Karıştır bölümünde dengeleyebilirsin.</p><div class="row"><label class="file">＋ Kendi kaydını ekle<input hidden type="file" accept="audio/*" multiple onchange="importFiles(this.files)"></label><small>Yalnızca bu cihazda saklanır.</small></div>'+grid+Object.keys(recordings).map((k,i)=>'<div>'+sound(k,i,'Kendi kaydın')+'<button onclick="removeFile(\''+k+'\')">Sil</button></div>').join('')+'</div><h2>Ses arşivi</h2><p>11 gerçek ortam kaydı · 2 filtreli yağmur seçeneği · 13 sentez sesi</p><a style="color:#85ecff" target="_blank" href="sounds/credits.txt">Kayıt sahipleri ve lisanslar ↗</a>'+grid+fieldList()+'</div>';break
+ case 0:html=home();break
+ case 1:html+='<p>Birden fazla sesi seçip Karıştır bölümünde dengeleyebilirsin.</p><div class="row"><label class="file">＋ Kendi kaydını ekle<input hidden type="file" accept="audio/*" multiple onchange="importFiles(this.files)"></label><small>Yalnızca bu cihazda saklanır.</small></div>'+grid+Object.keys(recordings).map((k,i)=>'<div>'+sound(k,i,'Kendi kaydın')+'<button onclick="removeFile(\''+k+'\')">Sil</button></div>').join('')+'</div><h2>Ses arşivi</h2><p>44 ses · Gerçek kayıtlar, piyano besteleri ve ses tasarımları</p>'+libraryTools()+'<a style="color:#85ecff" target="_blank" href="sounds/credits.txt">Kayıt sahipleri ve lisanslar ↗</a>'+grid+fieldList()+'</div>';break
  case 2:html+=hero(3,'SAF SİNÜS DALGASI','Kendi tonunu bul','Hz, sesin saniyedeki titreşim sayısıdır. Değer arttıkça ses incelir.','customTone()','Tonu ekle / çıkar').replace('<button','<div class="row"><input id="hz" aria-label="Frekans" type="number" min="20" max="20000" value="432"> Hz</div><button')+'<h2>Dinleme niyetleri</h2><p>Her karttaki sözcük bir meditasyon temasıdır. Frekansın kanıtlanmış bir sağlık etkisini ifade etmez. Düşük sesle başla.</p>'+grid+hz.map((h,i)=>sound('h'+h,3,themes[i])).join('')+'</div>';break
  case 3:html+='<p>Her katmanın sesini ayrı ayarla.</p>'+Object.entries(layers).map(([k,v])=>'<div class="glass row"><span class="grow">'+esc(title(k))+'</span><input aria-label="'+esc(title(k)).replaceAll('"','&quot;')+'" type="range" value="'+v+'" oninput="layers[\''+k+'\']=+this.value;this.nextElementSibling.textContent=this.value+\'%\';adjust()"><small>'+v+'%</small><button aria-label="Çıkar" onclick="toggle(\''+k+'\')">×</button></div>').join('')+'<div class="row"><button onclick="go(1)">＋ Doğa</button><button onclick="go(2)">＋ Frekans</button></div><div class="row"><input id="label" maxlength="50" placeholder="Karışımın adı"><button class="primary" onclick="favorite()">♡ Kaydet</button></div>';break
  case 4:html+='<div class="glass center"><p>Küre büyürken nefes al, küçülürken ver. Kendini zorlamadan kendi ritmini seç.</p><select id="pace"><option value="4">4 sn al</option><option value="3">3 sn al</option><option value="5">5 sn al</option></select> <select id="exhale"><option value="0">Aynı sürede ver</option><option value="4">4 sn ver</option><option value="5">5 sn ver</option><option value="6">6 sn ver</option><option value="8">8 sn ver</option></select> <select id="cycles"><option value="0">Serbest</option><option>5</option><option>10</option><option>20</option></select> tur<div id="orb"></div><h2 id="cue">Hazır olduğunda başla</h2><button class="primary" onclick="breathe(this)">Başlat</button></div>';break
@@ -199,5 +199,5 @@ function loadFiles(){let req=db.transaction('audio').objectStore('audio').openCu
 let balance={},muted=new Set(),goal=read('goal',15),journal=read('journal',[])
 let req=indexedDB.open('nefes',1);req.onupgradeneeded=()=>req.result.createObjectStore('audio');req.onsuccess=()=>{db=req.result;loadFiles()}
 if(location.protocol!='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
-</script><script src="studio.js"></script><script src="neon.js"></script></body></html>
+</script><script src="dashboard.js"></script><script src="studio.js"></script><script src="neon.js"></script></body></html>
 

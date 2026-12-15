@@ -21,3 +21,25 @@ CC0 https://creativecommons.org/publicdomain/zero/1.0/
 | [Wind](https://freesound.org/people/felix.blume/sounds/217506/) | felix.blume | Porrumentzio | CC0
 
 (*) Editing implies making the sound meet [this guidelines](https://github.com/rafaelmardojai/blanket/blob/master/CONTRIBUTING.md#sounds).
+City: gezortenplotz, edited by Porrumentzio (CC BY) https://freesound.org/people/gezortenplotz/sounds/44796/
+Cavern: stream by gluckose (CC0), convolution echo by NEFES.
+Piano, Moon, Dawn: original NEFES arrangements with transposed Salamander Grand Piano samples by Alexander Holm, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+https://archive.org/details/SalamanderGrandPianoV3 https://tonejs.github.io/audio/salamander/
+Additional CC0 sources (filtered, looped and encoded):
+https://github.com/Leminno-org/ambient-sounds-library/blob/main/manifest.json
+wind-breeze keweldog https://freesound.org/people/keweldog/sounds/181801/ CC0-1.0
+nature-forest-day Sadiquecat https://freesound.org/people/Sadiquecat/sounds/799439/ CC0-1.0
+animals-cat Trautwein https://freesound.org/people/Trautwein/sounds/260881/ CC0-1.0
+home-air-conditioner TimBahrij https://freesound.org/people/TimBahrij/sounds/234918/ CC0-1.0
+animals-frogs Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/animals-frogs.wav CC0-1.0
+animals-owl Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/animals-owl.wav CC0-1.0
+fire-camp Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/fire-camp.wav CC0-1.0
+home-ceiling-fan Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/home-ceiling-fan.wav CC0-1.0
+nature-cicadas Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/nature-cicadas.wav CC0-1.0
+space-library Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/space-library.wav CC0-1.0
+texture-clock Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/texture-clock.wav CC0-1.0
+texture-keyboard Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/texture-keyboard.wav CC0-1.0
+texture-paper Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/texture-paper.wav CC0-1.0
+texture-pencil Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/texture-pencil.wav CC0-1.0
+travel-airplane Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/travel-airplane.wav CC0-1.0
+wind-pines Leminno original procedural sound design https://github.com/Leminno-org/ambient-sounds-library/releases/download/v0.4.0-preview/wind-pines.wav CC0-1.0

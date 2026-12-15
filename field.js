@@ -27,6 +27,8 @@ async function fieldAudio(name,encoded){
  }catch(e){slot.reject(e)}
 }
 function fieldList(){
- return Object.keys(sounds).sort((a,b)=>Number(!!fieldNames[b])-Number(!!fieldNames[a])).map(k=>
- sound(k,+k, k==='9'||k==='21'?'Filtreli kayıt':fieldNames[k]?'Gerçek kayıt':'Sentez')).join('')
+ return Object.keys(sounds).map(Number)
+ .filter(i=>(!dry||!water.includes(i))&&(kind==='Tümü'||sourceLabel(i)===kind))
+ .sort((a,b)=>Number(sourceLabel(b)==='Gerçek kayıt')-Number(sourceLabel(a)==='Gerçek kayıt'))
+ .map(i=>sound(String(i),i,sourceLabel(i))).join('')
 }
