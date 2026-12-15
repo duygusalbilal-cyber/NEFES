@@ -1,4 +1,41 @@
-const key='nefes-3'
-self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./index.html','./studio.js','./neon.css','./neon.js','./icon.png','./192.png','./512.png','./app.webmanifest'])))
-self.onfetch=e=>{if(e.request.url.startsWith(self.registration.scope))e.respondWith(caches.open(key).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))}
-
+const key='nefes-4'
+const files=['./','./index.html','./studio.js','./neon.css','./neon.js','./icon.png','./192.png','./512.png','./app.webmanifest']
+const scope=self.registration.scope
+self.oninstall=event=>event.waitUntil((async()=>{
+ const cache=await caches.open(key)
+ await cache.addAll(files.map(path=>new Request(new URL(path,scope),{cache:'reload'})))
+ await self.skipWaiting()
+})())
+self.onactivate=event=>event.waitUntil((async()=>{
+ await self.clients.claim()
+ // Only retire NEFES application files. Never touch user recordings or preferences.
+ for(const old of ['nefes-1','nefes-2','nefes-3']){
+  if(!await caches.has(old))continue
+  const cache=await caches.open(old)
+  for(const request of await cache.keys()){
+   if(request.url.startsWith(scope))await cache.delete(request)
+  }
+ }
+})())
+self.onfetch=event=>{
+ const request=event.request
+ if(request.method!=='GET'||!request.url.startsWith(scope))return
+ const url=new URL(request.url)
+ url.search=''
+ if(!files.some(path=>new URL(path,scope).href===url.href))return
+ event.respondWith((async()=>{
+  const cache=await caches.open(key)
+  try{
+   const response=await fetch(request,{cache:'no-cache'})
+   if(response.ok){
+    try{await cache.put(url.href,response.clone())}catch{}
+    return response
+   }
+   return (await cache.match(url.href))||response
+  }catch(error){
+   const offline=await cache.match(url.href)
+   if(offline)return offline
+   throw error
+  }
+ })())
+}
