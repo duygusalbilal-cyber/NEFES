@@ -1,5 +1,6 @@
-const key='nefes-4'
+const key='nefes-5'
 const files=['./','./index.html','./studio.js','./neon.css','./neon.js','./icon.png','./192.png','./512.png','./app.webmanifest']
+files.push('./field.js','./sounds/birds.js','./sounds/boat.js','./sounds/coffee-shop.js','./sounds/credits.txt','./sounds/fireplace.js','./sounds/rain.js','./sounds/storm.js','./sounds/stream.js','./sounds/summer-night.js','./sounds/train.js','./sounds/waves.js','./sounds/wind.js')
 const scope=self.registration.scope
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(key)
@@ -9,7 +10,7 @@ self.oninstall=event=>event.waitUntil((async()=>{
 self.onactivate=event=>event.waitUntil((async()=>{
  await self.clients.claim()
  // Only retire NEFES application files. Never touch user recordings or preferences.
- for(const old of ['nefes-1','nefes-2','nefes-3']){
+ for(const old of ['nefes-1','nefes-2','nefes-3','nefes-4']){
   if(!await caches.has(old))continue
   const cache=await caches.open(old)
   for(const request of await cache.keys()){

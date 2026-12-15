@@ -6,12 +6,12 @@ dialog{background:#030509;color:#a2c1be;border:none;text-align:center;width:100v
 <div id="intro" hidden><div class="seal"><img src="icon.png" alt=""></div><strong>NEFES</strong><span>Gözlerini kapat. Dünya biraz bekleyebilir.</span><button id="skip">Geç ›</button></div>
 <aside><header><button id="replay" aria-label="Açılışı tekrar oynat"><img src="192.png" alt=""></button>NEFES</header><nav></nav></aside>
 <main><article></article></main><footer class="glass"><button id="play" class="primary">▶ Başlat</button><div class="grow" id="now"></div><input aria-label="Ana ses" type="range" id="volume" value="25"><select aria-label="Uyku zamanlayıcısı" id="timer"><option value="0">Zamanlayıcı</option></select><button id="mix">☷ Karıştır</button></footer><div id="msg" role="status"></div>
-<script>
+<script src="field.js"></script><script>
 const $=s=>document.querySelector(s), page=$('article'), names=['Keşfet','Doğa','Frekanslar','Karıştır','Meditasyon','Uyku','Favoriler','Yolculuğum'],icons=['✧','♧','∿','☷','◉','☾','♡','◷']
-const sounds=['Camda yağmur','Kıyı dalgaları','Şömine','Dağ rüzgârı','Orman deresi','Gece böcekleri','Beyaz gürültü','Pembe gürültü','Kahverengi gürültü','İnce yağmur','Uzak gök gürültüsü','Kuş sesleri']
+const sounds=['Yağmur','Kıyı dalgaları','Şömine','Dağ rüzgârı','Orman deresi','Gece böcekleri','Beyaz gürültü','Pembe gürültü','Kahverengi gürültü','Yumuşak yağmur','Uzak gök gürültüsü','Kuş sesleri']
 const presets=[['Yağmurun ardında',{0:65,2:40,3:15}],['Ay ışığında kıyı',{1:65,5:20}],['Çamların arasında',{4:60,11:36,3:22}],['Sessiz yörünge',{8:46,h432:12}],['Yaz gecesi',{5:45,3:20,4:25}],['Fırtına geçerken',{9:62,10:45}]]
 const hz=[174,285,396,417,432,528,639,741,852,963],themes=['Gevşeme','Yenilenme','Bırakma','Değişim','Denge','Sevgi','Bağ kurma','Berraklık','Sezgi','Farkındalık']
-sounds.push('Vantilatör','Gece treni','Uçak kabini','Kalp ritmi','Rüzgâr çanı','Derin uğultu','Cam çanlar','Uzay korosu','Deniz feneri','Orman yağmuru','Yavaş piyano','Su damlaları')
+sounds.push('Vantilatör','Gece treni','Uçak kabini','Kalp ritmi','Rüzgâr çanı','Derin uğultu','Cam çanlar','Uzay korosu','Deniz feneri','Derin yağmur','Yavaş piyano','Su damlaları','Tekne','Kafe')
 presets.push(
  ['Trende bir gece',{13:60,0:34,8:15}],['Bulutların üzerinde',{14:60,19:32}],
  ['Gün doğumu',{11:38,16:40,4:25}],['Okyanus feneri',{1:60,20:35,3:25}],
@@ -19,6 +19,7 @@ presets.push(
  ['Gökyüzü piyanosu',{22:58,19:35}],['Mağara gölü',{23:55,17:38,4:16}],
  ['Sıcak bir akşam',{2:55,22:46,0:20}],['Kozmik ritim',{15:36,19:45,h174:10}],
  ['Uzak kıyılar',{1:55,16:31}],['Fırtınalı orman',{21:55,10:33,3:30}])
+presets.push(['Güvertede',{24:65,1:24}],['Yağmurlu kafe',{25:50,0:42}])
 let current=0, layers={...presets[0][1]},ctx,master,playing=false,deadline=0,last=0,breath=0,toastId,recordings={},nodes={},db
 const read=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def)),save=(key,v)=>localStorage.setItem(key,JSON.stringify(v)),favorites=read('fav',[]),stats=read('stats',{})
 function notify(s){$('#msg').textContent=s;clearTimeout(toastId);toastId=setTimeout(()=>$('#msg').textContent='',3400)}
@@ -69,10 +70,26 @@ async function add(k){
  let gain=ctx.createGain(),src=k.startsWith('h')?ctx.createOscillator():ctx.createBufferSource(),entry=nodes[k]={gain,src}
  try{
  if(k.startsWith('h'))src.frequency.value=+k.slice(1)
+ else if(fieldNames[k]){
+  const buffer=await loadField(fieldNames[k])
+  if(nodes[k]!==entry||!playing)return
+  src.buffer=buffer
+  src.loop=true
+ }
  else{if(!cache.has(k)){let b=k.startsWith('r')?await ctx.decodeAudioData(await recordings[k].arrayBuffer()):synth(k);if(cache.size>=6)cache.delete(cache.keys().next().value);cache.set(k,b)}
  if(nodes[k]!==entry)return
  src.buffer=cache.get(k);src.loop=true}
- gain.gain.value=0;entry.pan=ctx.createStereoPanner();src.connect(gain).connect(entry.pan).connect(master);src.start();adjust()
+ gain.gain.value=0;entry.pan=ctx.createStereoPanner();let signal=src
+ if(k==='9'||k==='21'){
+  const filter=ctx.createBiquadFilter()
+  filter.type='lowpass'
+  filter.frequency.value=k==='9'?4200:1400
+  signal=src.connect(filter)
+ }
+ signal.connect(gain).connect(entry.pan).connect(master)
+ gain.gain.cancelScheduledValues(ctx.currentTime)
+ gain.gain.setValueAtTime(0,ctx.currentTime)
+ src.start();adjust()
  }catch{if(nodes[k]===entry){delete nodes[k];delete layers[k];notify('Kayıt açılamadı. MP3 veya WAV deneyin.');if(!Object.keys(layers).length)pause();render()}}
 }
 function adjust(){
@@ -85,7 +102,9 @@ function sync(){
 }
 function start(){
  if(!Object.keys(layers).length)return notify('Önce bir ses seç.')
- if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);listen(master)}
+ if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;const limiter=ctx.createDynamicsCompressor()
+ limiter.threshold.value=-8;limiter.knee.value=5;limiter.ratio.value=14
+ master.connect(limiter).connect(ctx.destination);listen(limiter)}
  ctx.resume();if(!playing){playing=true;last=Date.now()}sync();tick()
 }
 function pause(){playing=false;sync();if(ctx)setTimeout(()=>{if(!playing)ctx.suspend()},150)}
@@ -141,7 +160,7 @@ function render(){
  let day=Math.floor(Date.now()/86400000)%6,html='<em>NEFES　 /　 0'+(current+1)+'</em><h1>'+names[current]+'</h1>',grid='<div class="grid">'
  switch(current){
  case 0:html=hero(day,'GÜNÜN ATMOSFERİ',presets[day][0],'Gözlerini kapat. Dünya biraz bekleyebilir.','choose('+day+')','▶　Dinle')+'<h2>Ses manzaraları</h2>'+grid+presets.map((_,i)=>tile(i)).join('')+'</div><h2>Kısa bir mola</h2><button onclick="go(4)">◉　Nefes egzersizine geç</button>';break
- case 1:html+='<p>Birden fazla sesi seçip Karıştır bölümünde dengeleyebilirsin.</p><div class="row"><label class="file">＋ Kendi kaydını ekle<input hidden type="file" accept="audio/*" multiple onchange="importFiles(this.files)"></label><small>Yalnızca bu cihazda saklanır.</small></div>'+grid+Object.keys(recordings).map((k,i)=>'<div>'+sound(k,i,'Kendi kaydın')+'<button onclick="removeFile(\''+k+'\')">Sil</button></div>').join('')+'</div><h2>Sentezlenmiş ortamlar</h2><p>Bu sesler cihazda üretilir. Gerçek saha kayıtlarını yukarıdan ekleyebilirsin.</p>'+grid+sounds.map((_,i)=>sound(String(i),i)).join('')+'</div>';break
+ case 1:html+='<p>Birden fazla sesi seçip Karıştır bölümünde dengeleyebilirsin.</p><div class="row"><label class="file">＋ Kendi kaydını ekle<input hidden type="file" accept="audio/*" multiple onchange="importFiles(this.files)"></label><small>Yalnızca bu cihazda saklanır.</small></div>'+grid+Object.keys(recordings).map((k,i)=>'<div>'+sound(k,i,'Kendi kaydın')+'<button onclick="removeFile(\''+k+'\')">Sil</button></div>').join('')+'</div><h2>Ses arşivi</h2><p>11 gerçek ortam kaydı · 2 filtreli yağmur seçeneği · 13 sentez sesi</p><a style="color:#85ecff" target="_blank" href="sounds/credits.txt">Kayıt sahipleri ve lisanslar ↗</a>'+grid+fieldList()+'</div>';break
  case 2:html+=hero(3,'SAF SİNÜS DALGASI','Kendi tonunu bul','Hz, sesin saniyedeki titreşim sayısıdır. Değer arttıkça ses incelir.','customTone()','Tonu ekle / çıkar').replace('<button','<div class="row"><input id="hz" aria-label="Frekans" type="number" min="20" max="20000" value="432"> Hz</div><button')+'<h2>Dinleme niyetleri</h2><p>Her karttaki sözcük bir meditasyon temasıdır. Frekansın kanıtlanmış bir sağlık etkisini ifade etmez. Düşük sesle başla.</p>'+grid+hz.map((h,i)=>sound('h'+h,3,themes[i])).join('')+'</div>';break
  case 3:html+='<p>Her katmanın sesini ayrı ayarla.</p>'+Object.entries(layers).map(([k,v])=>'<div class="glass row"><span class="grow">'+esc(title(k))+'</span><input aria-label="'+esc(title(k)).replaceAll('"','&quot;')+'" type="range" value="'+v+'" oninput="layers[\''+k+'\']=+this.value;this.nextElementSibling.textContent=this.value+\'%\';adjust()"><small>'+v+'%</small><button aria-label="Çıkar" onclick="toggle(\''+k+'\')">×</button></div>').join('')+'<div class="row"><button onclick="go(1)">＋ Doğa</button><button onclick="go(2)">＋ Frekans</button></div><div class="row"><input id="label" maxlength="50" placeholder="Karışımın adı"><button class="primary" onclick="favorite()">♡ Kaydet</button></div>';break
  case 4:html+='<div class="glass center"><p>Küre büyürken nefes al, küçülürken ver. Kendini zorlamadan kendi ritmini seç.</p><select id="pace"><option value="4">4 sn al</option><option value="3">3 sn al</option><option value="5">5 sn al</option></select> <select id="exhale"><option value="0">Aynı sürede ver</option><option value="4">4 sn ver</option><option value="5">5 sn ver</option><option value="6">6 sn ver</option><option value="8">8 sn ver</option></select> <select id="cycles"><option value="0">Serbest</option><option>5</option><option>10</option><option>20</option></select> tur<div id="orb"></div><h2 id="cue">Hazır olduğunda başla</h2><button class="primary" onclick="breathe(this)">Başlat</button></div>';break

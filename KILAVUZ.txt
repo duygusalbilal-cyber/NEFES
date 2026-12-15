@@ -4,7 +4,7 @@ Windows'ta index.html dosyasını Edge veya Chrome ile açın. Ses motoru çevri
 Android'de kurulabilir web uygulaması için paket içeriğini aynı klasörde HTTPS üzerinden sunun. Chrome'dan açıp ana ekrana ekleyin. İlk yükleme ve önbelleğe alma tamamlandıktan sonra çevrimdışı açılabilir. APK içermez.
 Doğa bölümünden kendi MP3 veya WAV kayıtlarınızı ekleyin. Kısa döngüler tercih edin. Sesler bellekte çözülür. Uzun kayıtlar yüksek bellek tüketebilir.
 Kayıtlar, favoriler ve istatistikler tarayıcıya ve adrese bağlıdır. Tarayıcı verilerini temizlemek bunları siler. Asıl ses dosyalarınızı saklayın.
-Tüm hazır sesler sentetiktir. Manzaralar kodla çizilir. Dinleme temaları tıbbi öneri değildir.
+11 ortam kaydı, 2 filtreli yağmur ve 13 sentez sesi bulunur. Kaynaklar sounds/credits.txt dosyasındadır. Manzaralar kodla çizilir. Dinleme temaları tıbbi öneri değildir.
 Arka planda çalışma ve ekran kilidinde devam etme davranışı tarayıcı ve güç ayarlarına bağlıdır.
 
 İkinci sürüm
