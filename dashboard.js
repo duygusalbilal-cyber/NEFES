@@ -5,7 +5,7 @@ Object.assign(fieldNames,{
  36:'animals-owl',37:'animals-frogs',38:'nature-cicadas',39:'fire-camp',40:'wind-pines',
  41:'moon',42:'dawn',43:'cavern'
 })
-sounds.push('Kedi mırıltısı','Gündüz ormanı','Hafif esinti','Klima','Şehir uğultusu','Duvar saati','Klavye','Sayfa hışırtısı','Kurşun kalem','Kütüphane','Baykuş','Kurbağalar','Ağustos böcekleri','Kamp ateşi','Çamlıkta rüzgâr','Ay ışığı piyanosu','Sabah piyanosu','Mağara yankısı')
+sounds.push('Kedi mırıltısı','Gündüz ormanı','Hafif esinti','Klima','Şehir uğultusu','Duvar saati','Klavye','Sayfa hışırtısı','Kurşun kalem','Kütüphane','Baykuş','Kurbağalar','Ağustos böcekleri','Kamp ateşi','Çamlıkta rüzgâr','Yumuşak piyano','Sabah piyanosu','Mağara yankısı')
 function sourceLabel(i){
  if([9,21,43].includes(i))return 'İşlenmiş kayıt'
  if([22,41,42].includes(i))return 'Piyano bestesi'
@@ -13,19 +13,19 @@ function sourceLabel(i){
  return fieldNames[i]?'Gerçek kayıt':'Sentez'
 }
 const newMixes=[
- ['Kedi ve şömine',{26:60,2:26}],['Kitap arası',{35:34,33:21,31:12}],
- ['Ormanda sabah',{27:58,28:18}],['Pencere kenarı',{30:16,42:46}],
- ['Çalışma masası',{34:26,33:14,29:17}],['Gece uçuşu',{14:44,29:12}],
- ['Yıldızların altında',{39:35,36:16,5:19}],['Mırıldanan dost',{26:45,41:32}],
- ['Kırda öğle',{38:23,28:32,11:26}],['Çamlıkta mola',{40:31,27:36}],
- ['Gece kütüphanesi',{35:27,41:28}],['Ofiste odak',{32:21,29:22,30:11}],
- ['Kamp günlüğü',{39:34,34:22,28:20}],['Orman korosu',{37:19,36:13,5:24}],
- ['Gün ışığı',{42:48,11:19}],['Şehirde gece',{30:25,13:16}],
- ['Bir fincan kahve',{25:31,22:35}],['Dingin nefes',{28:36,41:24}]
+ ['Kedi ve şömine',{26:60,2:26}],['Sayfalar ve saat',{35:34,33:21,31:12}],
+ ['Orman esintisi',{27:58,28:18}],['Şehir ve piyano',{30:16,42:46}],
+ ['Kalem ve kâğıt',{34:26,33:14,29:17}],['Trende kitap okuma',{13:33,33:15}],
+ ['Kamp ateşi ve baykuş',{39:35,36:16,5:19}],['Kedi mırıltısı ve piyano',{26:45,41:32}],
+ ['Ağustos böcekleri ve kuşlar',{38:23,28:32,11:26}],['Çam ormanı',{40:31,27:36}],
+ ['Kitap okuma müziği',{41:35,33:10}],['Klavye ve ofis',{32:21,29:22,30:11}],
+ ['Ateş başında yazı',{39:34,34:22,28:20}],['Kurbağalar ve baykuş',{37:19,36:13,5:24}],
+ ['Piyano ve kuşlar',{42:48,11:19}],['Şehirde tren sesleri',{30:25,13:16}],
+ ['Kafe ve piyano',{25:31,22:35}],['Esinti ve piyano',{28:38,22:18}]
 ]
 presets.push(...newMixes)
 const categories=[
- ['☾','Uyku',[27,25,4,30,20]],['✧','Rahatlama',[14,37,20,12,1]],['◌','Gerginliği bırak',[29,22,27,13]],
+ ['☾','Uyku',[27,12,4,37,20]],['✧','Rahatlama',[14,37,20,12,1]],['◌','Gerginliği bırak',[29,22,27,13]],
  ['◎','Odaklanma',[10,31,21,36]],['✎','Ders çalışma',[24,10,30,31]],['◉','Meditasyon',[37,3,22,16]],
  ['☀','Enerji',[34,28,8,23]],['✴','Zihinsel mola',[27,20,32,11]],['♧','Doğa',[22,26,28,29,33,17]],
  ['♫','Piyano',[14,12,23,27,34,36]],['♨','Ev ve kafe',[20,21,24,36,19]],['➤','Yolculuk',[6,7,25,35,18]]

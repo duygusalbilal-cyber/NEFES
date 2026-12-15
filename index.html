@@ -9,17 +9,17 @@ dialog{background:#030509;color:#a2c1be;border:none;text-align:center;width:100v
 <script src="field.js"></script><script>
 const $=s=>document.querySelector(s), page=$('article'), names=['Keşfet','Sesler','Frekanslar','Karıştır','Meditasyon','Uyku','Favoriler','Yolculuğum'],icons=['✧','♧','∿','☷','◉','☾','♡','◷']
 const sounds=['Yağmur','Kıyı dalgaları','Şömine','Dağ rüzgârı','Orman deresi','Gece böcekleri','Beyaz gürültü','Pembe gürültü','Kahverengi gürültü','Yumuşak yağmur','Uzak gök gürültüsü','Kuş sesleri']
-const presets=[['Yağmurun ardında',{0:65,2:40,3:15}],['Ay ışığında kıyı',{1:65,5:20}],['Çamların arasında',{4:60,11:36,3:22}],['Sessiz yörünge',{19:24,h432:6}],['Yaz gecesi',{5:45,3:20,4:25}],['Fırtına geçerken',{9:62,10:45}]]
+const presets=[['Yağmur ve şömine',{0:65,2:40,3:15}],['Kıyıda dalgalar',{1:65,5:20}],['Dere ve kuşlar',{4:60,11:36,3:22}],['432 Hz ve koro',{19:24,h432:6}],['Dere kenarında böcekler',{5:45,3:20,4:25}],['Yağmur ve gök gürültüsü',{9:62,10:45}]]
 const hz=[174,285,396,417,432,528,639,741,852,963],themes=['Gevşeme','Yenilenme','Bırakma','Değişim','Denge','Sevgi','Bağ kurma','Berraklık','Sezgi','Farkındalık']
-sounds.push('Vantilatör','Gece treni','Uçak kabini','Kalp ritmi','Rüzgâr çanı','Derin uğultu','Cam çanlar','Uzay korosu','Deniz feneri','Derin yağmur','Yavaş piyano','Su damlaları','Tekne','Kafe')
+sounds.push('Vantilatör','Tren sesi','Uçak kabini','Kalp ritmi','Rüzgâr çanı','Derin uğultu','Cam çanlar','Uzay korosu','Sis düdüğü','Derin yağmur','Yavaş piyano','Su damlaları','Tekne','Kafe')
 presets.push(
- ['Trende bir gece',{13:40,28:18}],['Bulutların üzerinde',{14:40,28:14}],
- ['Gün doğumu',{11:27,42:25,28:12}],['Okyanus feneri',{1:60,20:35,3:25}],
- ['Sessiz çalışma',{35:32,33:12,29:10}],['Cam bahçe',{18:42,21:55}],
- ['Gökyüzü piyanosu',{41:48,28:10}],['Mağara gölü',{43:48,28:12}],
- ['Sıcak bir akşam',{2:42,22:32,26:14}],['Kozmik ritim',{15:36,19:45,h174:10}],
- ['Uzak kıyılar',{1:55,16:31}],['Fırtınalı orman',{21:55,10:33,3:30}])
-presets.push(['Güvertede',{24:65,1:24}],['Yağmurlu kafe',{25:50,0:42}])
+ ['Tren ve esinti',{13:40,28:18}],['Uçak kabini',{14:36,29:8}],
+ ['Ormanda kuş sesleri',{11:34,27:20}],['Dalgalar ve sis düdüğü',{1:60,20:35,3:25}],
+ ['Sessiz çalışma',{35:32,33:12,29:10}],['Yağmur ve cam çanlar',{18:42,21:55}],
+ ['Hafif piyano',{41:48,28:10}],['Mağara yankısı',{43:48,28:12}],
+ ['Şömine ve piyano',{2:42,22:32,26:14}],['Kalp ritmi ve koro',{15:36,19:45,h174:10}],
+ ['Dalgalar ve rüzgâr çanı',{1:55,16:31}],['Rüzgârlı sağanak',{21:55,10:33,3:30}])
+presets.push(['Tekne ve dalgalar',{24:65,1:24}],['Yağmurlu kafe',{25:50,0:42}])
 let current=0, layers={...presets[0][1]},ctx,master,playing=false,deadline=0,last=0,breath=0,toastId,recordings={},nodes={},db
 const read=(key,def)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(def)),save=(key,v)=>localStorage.setItem(key,JSON.stringify(v)),favorites=read('fav',[]),stats=read('stats',{})
 function notify(s){$('#msg').textContent=s;clearTimeout(toastId);toastId=setTimeout(()=>$('#msg').textContent='',3400)}
@@ -151,7 +151,7 @@ function landscape(el,id){
  if(el.parentElement.tagName==='SECTION'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{transform:'scale(1)'},{transform:'scale(1.08) translateX(-1%)'}],{duration:18000,iterations:Infinity,direction:'alternate'})
 }
 const art=i=>'<canvas aria-hidden="true" data-scene="'+i+'"></canvas>'
-function tile(i){let [n,m]=presets[i];return '<button class="tile" onclick="choose('+i+')">'+art(i)+'<small>▶ '+Object.keys(m).length+' katman</small>'+n+'</button>'}
+function tile(i){let [n,m]=presets[i];return '<button class="tile" onclick="choose('+i+')">'+art(i)+'<small>▶ Dinle</small>'+n+'<small>'+Object.keys(m).sort((a,b)=>m[b]-m[a]).map(title).join(' · ')+'</small></button>'}
 function sound(k,i,info='Üretilmiş ses'){return '<button class="tile '+(k in layers?'on':'')+'" onclick="libraryTap(\''+k+'\')">'+art(i)+'<small>'+(k in layers?'✓ Seçili':'＋ Ekle')+' · '+info+'</small>'+esc(title(k))+'</button>'}
 function hero(i,tag,name,copy,action,label){return '<section>'+art(i)+'<em>'+tag+'</em><h1>'+name+'</h1><p>'+copy+'</p><button class="primary" onclick="'+action+'">'+label+'</button></section>'}
 function go(i){if(i===0)category=-1;searchText="";current=i;breath=0;render();scrollTo(0,0);$('nav').children[i].scrollIntoView({inline:'nearest',block:'nearest'})}
