@@ -199,5 +199,5 @@ function loadFiles(){let req=db.transaction('audio').objectStore('audio').openCu
 let balance={},muted=new Set(),goal=read('goal',15),journal=read('journal',[])
 let req=indexedDB.open('nefes',1);req.onupgradeneeded=()=>req.result.createObjectStore('audio');req.onsuccess=()=>{db=req.result;loadFiles()}
 if(location.protocol!='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
-</script><script src="dashboard.js"></script><script src="studio.js"></script><script src="neon.js"></script></body></html>
+</script><script src="dashboard.js"></script><script src="studio.js"></script><script src="neon.js"></script><script src="medya.js"></script></body></html>
 
