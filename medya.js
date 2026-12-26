@@ -15,7 +15,7 @@
   const ad=Object.keys(layers).map(title).join(' + ')||'NEFES',m=navigator.mediaSession
   const i=presets.findIndex(p=>JSON.stringify(Object.keys(p[1]).sort())===JSON.stringify(Object.keys(layers).sort()))
   const alt=deadline?Math.max(1,Math.ceil((deadline-Date.now())/6e4))+' dk sonra susacak':ad
-  if(son!==ad+alt){son=ad+alt;m.metadata=new MediaMetadata({title:i<0?ad:presets[i][0],artist:alt,album:'NEFES',artwork:[{src:'192.png',sizes:'192x192',type:'image/png'},{src:'512.png',sizes:'512x512',type:'image/png'}]})}
+  if(son!==ad+alt){son=ad+alt;m.metadata=new MediaMetadata({title:i<0?ad:presets[i][0],artist:alt,album:'NEFES',artwork:[...(i>=0||Object.keys(layers).length?[{src:'covers/'+(i<0?baskin(layers):KAPAK.m[i])+'.webp',sizes:'640x640',type:'image/webp'}]:[]),{src:'192.png',sizes:'192x192',type:'image/png'},{src:'512.png',sizes:'512x512',type:'image/png'}]})}
   if(durum!==playing){durum=playing;m.playbackState=playing?'playing':'paused'}
  }
  const basla=start,dur=pause,cubuk=bar

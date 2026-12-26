@@ -66,10 +66,10 @@ function home(){
  const list=playlist(),pick=list[day%list.length],tone=hz[day%hz.length]
  const greet=hour<6?'İyi geceler':hour<12?'Günaydın':hour<18?'İyi günler':'İyi akşamlar'
  const previous=recent.filter(i=>allowed(presets[i][1]))
- return `<section class="welcome"><em>${greet.toLocaleUpperCase('tr-TR')} · NEFES</em><h1>Bugün nasıl <span>hissetmek</span> istersin?</h1>
+ return `<section class="welcome">${foto('hero_ana')}<em>${greet.toLocaleUpperCase('tr-TR')} · NEFES</em><h1>Bugün nasıl <span>hissetmek</span> istersin?</h1>
  <div class="row"><button class="primary" onclick="go(1)">♫ Ses arşivi</button><button onclick="go(3)">Karışım oluştur</button></div></section>
  <button class="daily" onclick="go(7)"><b>Dinleme günlüğü</b><progress max="${goal*60}" value="${stats[dateKey()]||0}"></progress><span id="todayTime"></span> ›</button>
- <div class="purposes">${categories.map(([icon,text],i)=>`<button class="${i===category?'picked':''}" style="--h:${[235,268,187,218,31,282,338,200,162,253,18,213][i]}" onclick="selectCategory(${i})"><b>${icon}</b>${text}</button>`).join('')}</div>
+ <div class="purposes">${categories.map(([icon,text],i)=>`<button class="${i===category?'picked':''}" style="--h:${[235,268,187,218,31,282,338,200,162,253,18,213][i]}" onclick="selectCategory(${i})">${foto(KAPAK.c[i])}<b>${icon}</b>${text}</button>`).join('')}</div>
  <div class="row choices"><button onclick="playOnly('h${tone}')">Günün frekansı · ${tone} Hz</button>${[6,7,8].map(i=>`<button onclick="playOnly(${i})">${sounds[i]}</button>`).join('')}</div>
  <div class="row"><h2 id="listTitle" class="grow">${categories[category]?.[1]||'Tüm atmosferler'} · ${list.length}</h2>${category>=0?'<button onclick="selectCategory(-1)">Tümünü gör</button>':''}${waterControl()}</div>
  ${pick===undefined?'':`<button class="suggest" onclick="choose(${pick})">▶　Günün karışımı · ${presets[pick][0]}<small>${Object.keys(presets[pick][1]).map(title).join(' · ')}</small></button>`}
